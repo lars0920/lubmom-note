@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f4">
+  <meta name="description" content="임신 확인부터 출생신고까지. {{siteName}}에서 2026년 전국 및 대구광역시 임신·출산 혜택과 공식 신청처를 확인하세요.">
+  <title>{{siteName}} | 임신·출산 혜택 체크리스트</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#checklist">체크리스트로 건너뛰기</a>
+  <header class="site-header wrap">
+    {{brand}}
+    <nav class="header-links" aria-label="바로 가기">
+      <a href="#daegu">대구 혜택</a>
+      <a class="header-checklist" href="#checklist">{{icon:list}} <span>내 체크리스트</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title" data-stage="before">
+      <div class="hero-content">
+        <p class="hero-label">2026 임신·출산 혜택 가이드</p>
+        <h1 id="hero-title">엄마와 아기의<br><span>첫 시작을 위해</span></h1>
+        <p class="hero-description">임신 확인부터 아기의 첫날까지.<br>지금 필요한 지원과 신청기한을 하나씩 챙겨요.</p>
+        <div class="hero-options" data-enhance hidden>
+          <span class="hero-question" id="hero-question">지금 어떤 혜택이 궁금하세요?</span>
+          <div class="stage-picker" role="group" aria-labelledby="hero-question">
+            <button type="button" data-stage-choice="before" aria-pressed="true">임신 중</button>
+            <button type="button" data-stage-choice="after" aria-pressed="false">출산 직후</button>
+            <button type="button" data-stage-choice="daegu" aria-pressed="false">대구 거주</button>
+          </div>
+        </div>
+        <a class="button-primary" href="#before" id="hero-action">출산 전 혜택 보기</a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-halo"></div>
+        <span class="hero-star hero-star-first">{{icon:sparkle}}</span>
+        <span class="hero-star hero-star-second">{{icon:sparkle}}</span>
+        <span class="hero-star hero-star-heart">{{icon:heart}}</span>
+        <img class="hero-image" id="hero-image" src="assets/hero.webp" alt="" width="1180" height="787" fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="jump-shell">
+      <nav class="jump-nav wrap" aria-label="혜택 둘러보기">
+        {{navigation}}
+      </nav>
+    </div>
+
+    <div class="wrap guide">
+      <section class="checklist" id="checklist" aria-labelledby="checklist-title">
+        <div class="checklist-top">
+          <div class="checklist-heading">
+            <span class="checklist-icon" aria-hidden="true">{{icon:list}}</span>
+            <div>
+              <h2 id="checklist-title">나의 혜택 체크리스트</h2>
+              <p id="checklist-description">확인한 혜택은 이 브라우저에 저장돼요.</p>
+            </div>
+          </div>
+          <div class="checklist-tools" data-enhance hidden>
+            <button class="text-button" id="reset-progress" type="button" disabled>초기화</button>
+            <button class="filter-button" id="filter-unchecked" type="button" aria-pressed="false">미확인만 보기</button>
+          </div>
+        </div>
+        <div class="checklist-progress" data-enhance hidden>
+          <progress id="progress-bar" max="{{checkCount}}" value="0" aria-label="혜택 확인 진행률"></progress>
+          <output class="progress-count" id="progress-count" aria-live="polite">0 / {{checkCount}}개 확인</output>
+        </div>
+        <noscript><p class="no-script">체크리스트에 저장하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+      </section>
+
+      {{sections}}
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <div class="footer-main">
+      {{brand}}
+      <p><time datetime="{{reviewMonth}}">{{displayMonth}}</time> 기준 . Copyright Rockin All rights reserved.</p>
+    </div>
+    <a class="back-top" href="#top">맨 위로 <span aria-hidden="true">{{icon:up}}</span></a>
+  </footer>
+
+  <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">체크리스트를 초기화할까요?</h2>
+      <p>이 브라우저에 저장한 모든 확인 표시가 지워져요.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="filter-button" autofocus>취소</button>
+        <button type="submit" value="reset" class="button-primary">초기화</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
