@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#fff8f4">
   <meta name="description" content="임신 확인부터 출생신고까지. {{siteName}}에서 2026년 전국 및 대구광역시 임신·출산 혜택과 공식 신청처를 확인하세요.">
   <title>{{siteName}} | 임신·출산 혜택 체크리스트</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://lubmom-note.vercel.app/">
+  <meta property="og:title" content="{{siteName}}">
+  <meta property="og:description" content="전국과 대구의 임신·출산 혜택과 신청 기한을 한눈에 확인하세요.">
+  <meta property="og:image" content="https://lubmom-note.vercel.app/assets/share-hero-v1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="엄마와 아기의 첫 시작을 위해. 아기를 안고 있는 엄마 일러스트.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/app.js" defer></script>
@@ -82,8 +92,8 @@
       {{brand}}
       <p><time datetime="{{reviewMonth}}">{{displayMonth}}</time> 기준 . Copyright Rockin All rights reserved.</p>
     </div>
-    <a class="back-top" href="#top">맨 위로 <span aria-hidden="true">{{icon:up}}</span></a>
   </footer>
+  <a class="back-top" href="#top">{{icon:up}}<span>맨 위로</span></a>
 
   <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
     <form method="dialog">

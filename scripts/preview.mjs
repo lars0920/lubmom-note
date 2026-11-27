@@ -7,6 +7,7 @@ const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
 };
@@ -15,7 +16,7 @@ const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
   const asset = pathname === '/' ? 'index.html' : pathname.slice(1);
 
-  if (asset !== 'index.html' && !/^assets\/[a-z0-9-]+\.(css|js|svg|webp)$/.test(asset)) {
+  if (asset !== 'index.html' && !/^assets\/[a-z0-9-]+\.(css|js|jpg|svg|webp)$/.test(asset)) {
     response.writeHead(404).end('Not found');
     return;
   }
