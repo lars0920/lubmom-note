@@ -7,6 +7,7 @@ const stageActions = {
   after: '출생 직후 준비 보기',
   daegu: '대구 혜택 보기',
 };
+const stageOrder = Object.keys(stageActions);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let rotating = false;
 let rotationTimer;
@@ -27,10 +28,11 @@ function scheduleRotation() {
   if (!rotating || document.hidden) return;
   rotationTimer = window.setTimeout(() => {
     if (!heroAction.matches(':hover')) {
-      chooseStage(hero.dataset.stage === 'before' ? 'after' : 'before');
+      const currentIndex = stageOrder.indexOf(hero.dataset.stage);
+      chooseStage(stageOrder[(currentIndex + 1) % stageOrder.length]);
     }
     scheduleRotation();
-  }, 6000);
+  }, 4000);
 }
 
 function setRotation(enabled) {
@@ -45,10 +47,7 @@ for (const button of stageButtons) {
     chooseStage(button.dataset.stageChoice);
   });
 }
-rotationButton.addEventListener('click', () => {
-  if (!rotating && hero.dataset.stage === 'daegu') chooseStage('before');
-  setRotation(!rotating);
-});
+rotationButton.addEventListener('click', () => setRotation(!rotating));
 hero.addEventListener('focusin', event => {
   if (rotating && event.target !== rotationButton) setRotation(false);
 });
