@@ -37,7 +37,10 @@
         <h1 id="hero-title">엄마와 아기의<br><span>첫 시작을 위해</span></h1>
         <p class="hero-description">임신 확인부터 아기의 첫날까지.<br>지금 필요한 지원과 신청기한을 하나씩 챙겨요.</p>
         <div class="hero-options" data-enhance hidden>
-          <span class="hero-question" id="hero-question">지금 어떤 혜택이 궁금하세요?</span>
+          <div class="hero-prompt">
+            <span class="hero-question" id="hero-question">지금 어떤 혜택이 궁금하세요?</span>
+            <button class="hero-rotation" id="hero-rotation" type="button">자동 전환 끄기</button>
+          </div>
           <div class="stage-picker" role="group" aria-labelledby="hero-question">
             <button type="button" data-stage-choice="before" aria-pressed="true">임신 중</button>
             <button type="button" data-stage-choice="after" aria-pressed="false">출산 직후</button>
@@ -51,7 +54,9 @@
         <span class="hero-star hero-star-first">{{icon:sparkle}}</span>
         <span class="hero-star hero-star-second">{{icon:sparkle}}</span>
         <span class="hero-star hero-star-heart">{{icon:heart}}</span>
-        <img class="hero-image" id="hero-image" src="assets/hero.webp" alt="" width="1180" height="787" fetchpriority="high">
+        <img class="hero-image" data-stage-image="before" src="assets/before.webp" alt="" width="720" height="480" fetchpriority="high">
+        <img class="hero-image" data-stage-image="after" src="assets/hero.webp" alt="" width="1180" height="787" fetchpriority="low" decoding="async">
+        <img class="hero-image" data-stage-image="daegu" src="assets/daegu.webp" alt="" width="720" height="480" fetchpriority="low" decoding="async">
       </div>
     </section>
 

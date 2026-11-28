@@ -1,31 +1,62 @@
 const hero = document.querySelector('.hero');
 const heroAction = document.querySelector('#hero-action');
-const heroImage = document.querySelector('#hero-image');
+const rotationButton = document.querySelector('#hero-rotation');
 const stageButtons = Array.from(document.querySelectorAll('[data-stage-choice]'));
-const stages = {
-  before: { image: 'hero', action: '출산 전 혜택 보기' },
-  after: { image: 'after', action: '출생 직후 준비 보기' },
-  daegu: { image: 'daegu', action: '대구 혜택 보기' },
+const stageActions = {
+  before: '출산 전 혜택 보기',
+  after: '출생 직후 준비 보기',
+  daegu: '대구 혜택 보기',
 };
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let rotating = false;
+let rotationTimer;
 
-function chooseStage(button) {
-  const name = button.dataset.stageChoice;
+function chooseStage(name) {
   if (hero.dataset.stage === name) return;
 
   hero.dataset.stage = name;
   for (const option of stageButtons) {
-    option.setAttribute('aria-pressed', String(option === button));
+    option.setAttribute('aria-pressed', String(option.dataset.stageChoice === name));
   }
   heroAction.href = `#${name}`;
-  heroAction.textContent = stages[name].action;
-  heroImage.classList.remove('is-entering');
-  heroImage.src = `assets/${stages[name].image}.webp`;
+  heroAction.textContent = stageActions[name];
+}
+
+function scheduleRotation() {
+  window.clearTimeout(rotationTimer);
+  if (!rotating || document.hidden) return;
+  rotationTimer = window.setTimeout(() => {
+    if (!heroAction.matches(':hover')) {
+      chooseStage(hero.dataset.stage === 'before' ? 'after' : 'before');
+    }
+    scheduleRotation();
+  }, 6000);
+}
+
+function setRotation(enabled) {
+  rotating = enabled;
+  rotationButton.textContent = enabled ? '자동 전환 끄기' : '자동 전환 켜기';
+  scheduleRotation();
 }
 
 for (const button of stageButtons) {
-  button.addEventListener('click', () => chooseStage(button));
+  button.addEventListener('click', () => {
+    setRotation(false);
+    chooseStage(button.dataset.stageChoice);
+  });
 }
-heroImage.addEventListener('load', () => heroImage.classList.add('is-entering'));
+rotationButton.addEventListener('click', () => {
+  if (!rotating && hero.dataset.stage === 'daegu') chooseStage('before');
+  setRotation(!rotating);
+});
+hero.addEventListener('focusin', event => {
+  if (rotating && event.target !== rotationButton) setRotation(false);
+});
+reducedMotion.addEventListener('change', event => {
+  if (event.matches) setRotation(false);
+});
+document.addEventListener('visibilitychange', scheduleRotation);
+setRotation(!reducedMotion.matches);
 
 const storageKey = 'luvmom-benefits-checklist-v1';
 const checkboxes = Array.from(document.querySelectorAll('[data-check]'));
